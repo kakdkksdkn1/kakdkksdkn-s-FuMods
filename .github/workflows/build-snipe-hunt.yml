@@ -66,9 +66,9 @@ jobs:
           body: |
             ## Snipe Hunt
 
-            A Fabric hunting mod for Minecraft Java 1.17.1.
+            Snipe Hunt is a Fabric mod for Minecraft Java 1.17.1.
 
-            Build a 129×129 hunting arena, scope and hunt from afar, hatch egg plots, collect coins, and upgrade rifles and gear.
+            Explore a custom hunting world, join timed hunts, improve your rifles, hatch eggs, and build up your plots. The map generates automatically around spawn, and the shop is available in game with B or `/snipe shop`.
 
             **Requirements:** Minecraft 1.17.1, Java 17, Fabric Loader 0.12.12+, and Fabric API 0.46.1+1.17.
 

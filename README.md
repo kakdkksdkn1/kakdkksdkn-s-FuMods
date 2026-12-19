@@ -4,7 +4,7 @@
 
 **Original Fabric mods for Minecraft Java Edition**
 
-Roll for auras. Build your empire. Tear down a city.
+Roll for auras. Hunt from afar. Build your empire. Tear down a city.
 
 [![Minecraft 1.17.1](https://img.shields.io/badge/Minecraft-1.17.1-52a535?style=flat-square&logo=minecraft&logoColor=white)](https://www.minecraft.net/en-us/store/minecraft-java-edition)
 [![Fabric](https://img.shields.io/badge/Mod%20loader-Fabric-c6a25f?style=flat-square)](https://fabricmc.net)
@@ -22,6 +22,7 @@ Roll for auras. Build your empire. Tear down a city.
 | Mod | The experience |
 | --- | --- |
 | **[Aura RNG](#-aura-rng)** | Roll and collect auras, unlock upgrades, explore worlds, trade with friends, and take on cinematic boss fights. |
+| **[Snipe Hunt](#-snipe-hunt)** | Hunt animals across a large custom arena with scoped rifles, collect eggs, hatch plots, and upgrade your gear. |
 | **[Wreck City](#-wreck-city)** | Race the clock in a demolition sandbox: smash buildings, upgrade your tools, and compete for the top score. |
 
 Both mods are made for **Minecraft Java 1.17.1** using **Fabric**.
@@ -52,6 +53,18 @@ Chase rare auras and turn every roll into a moment. Aura RNG combines collection
 | `B` | Open the Click Simulator menu |
 
 Keys can be changed in Minecraft's Controls menu. For commands and in-game help, try `/aura help`.
+
+## 🎯 Snipe Hunt
+
+Enter a custom 129×129 hunting arena with towers, paths, ruins, a lodge, a lake, camps, a shooting range, and 30 egg plots.
+
+- **Four rifles:** progress from the Hunter Rifle to the Marksman, Longshot, and Golden Eagle.
+- **Scoped combat:** sneak to scope, fire carefully, and manage reloads.
+- **Timed hunts:** build the map, start a three-minute hunt, and track your score.
+- **Dice & eggs:** use dice for timed luck boosts, find glowing eggs, and hatch profitable egg plots.
+- **Progression:** spend coins on damage, reload speed, range, extra rounds, rifles, plots, and egg upgrades.
+
+Use `/snipe map` to build the arena, `/snipe start` to begin, `/snipe shop` to open the shop, and `/snipe stats` to check progress.
 
 ## 🏗️ Wreck City
 

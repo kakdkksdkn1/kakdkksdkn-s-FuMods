@@ -2,9 +2,9 @@
 
 # kakdkksdkn's FuMods
 
-Three original Fabric mods for Minecraft Java Edition.
+Four original Fabric mods for Minecraft Java Edition.
 
-Collect rare auras, head out on a hunt, or take apart a city block by block.
+Collect rare auras, head out on a hunt, change the rules, or take apart a city block by block.
 
 [![Minecraft 1.17.1](https://img.shields.io/badge/Minecraft-1.17.1-52a535?style=flat-square&logo=minecraft&logoColor=white)](https://www.minecraft.net/en-us/store/minecraft-java-edition)
 [![Fabric](https://img.shields.io/badge/Mod%20loader-Fabric-c6a25f?style=flat-square)](https://fabricmc.net)
@@ -23,9 +23,10 @@ Collect rare auras, head out on a hunt, or take apart a city block by block.
 | --- | --- |
 | **[Aura RNG](#aura-rng)** | Collect auras, develop your upgrades, explore new areas, and take on bosses. |
 | **[Snipe Hunt](#snipe-hunt)** | Explore a custom hunting map, improve your rifles, and build up egg plots for steady rewards. |
+| **[Roll Rules](#roll-rules)** | Let the game pick a player to set a temporary rule that changes the experience for everyone. |
 | **[Wreck City](#wreck-city)** | Race through demolition rounds, upgrade your tools, and compete for the highest score. |
 
-All three mods are made for **Minecraft Java 1.17.1** with **Fabric**.
+All four mods are made for **Minecraft Java 1.17.1** with **Fabric**.
 
 ## Aura RNG
 
@@ -41,6 +42,14 @@ Aura RNG is about chasing rare drops and building a collection over time. Roll f
 **Useful keys:** `R` roll, `J` Codex, `I` settings, `G` auto-roll, `V` quick roll, `K` skip a cutscene, `[` / `]` equip an aura, `H` toggle the HUD, and `B` open the Click Simulator menu. Keys can be rebound in Minecraft's Controls menu.
 
 For in-game commands, start with `/aura help`.
+
+## Roll Rules
+
+Roll Rules adds a shared, changing set of rules to multiplayer. Every few minutes, the game selects a player to submit a rule for everyone. Choose from the built-in rules or write a custom one; if time runs out, the game picks a preset. Each rule stays active for a limited time before the next round.
+
+Rules can change movement, combat, survival, or the world itself. A HUD keeps the current challenge visible, and the settings screen lets you adjust the roll interval.
+
+Use `/rule list` to browse the presets. When selected, type `/rule <text>` to submit a rule.
 
 ## Snipe Hunt
 

@@ -1,0 +1,93 @@
+name: Build Rules jar
+on:
+  push:
+    paths:
+      - 'rollrules*.zip'
+      - '.github/workflows/build-rules.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 7.3.3
+      - name: Build Rules from source ZIP
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          shopt -s nullglob
+          archives=( rollrules*.zip )
+          if [ ${#archives[@]} -eq 0 ]; then
+            echo 'No Rules source ZIP found in repository root.' >&2
+            exit 1
+          fi
+          for archive in "${archives[@]}"; do
+            destination="source-${archive%.zip}"
+            mkdir -p "$destination"
+            unzip -q "$archive" -d "$destination"
+            found_project=false
+            release_version=''
+            for project in "$destination"/*/; do
+              if [ -f "$project/build.gradle" ]; then
+                found_project=true
+                if [ ! -f "$project/gradle.properties" ]; then
+                  echo "Missing gradle.properties in $project." >&2
+                  exit 1
+                fi
+                project_version=$(sed -n 's/^mod_version=//p' "$project/gradle.properties" | head -n 1)
+                if [ -z "$project_version" ]; then
+                  echo "Missing mod_version in $project/gradle.properties." >&2
+                  exit 1
+                fi
+                if [ -n "$release_version" ] && [ "$release_version" != "$project_version" ]; then
+                  echo 'Rules source projects have different mod versions.' >&2
+                  exit 1
+                fi
+                release_version="$project_version"
+                (cd "$project" && gradle build --no-daemon)
+                copied=false
+                for jar in "$project"build/libs/*.jar; do
+                  case "$jar" in
+                    *-dev.jar|*-sources.jar) continue ;;
+                  esac
+                  cp "$jar" out/
+                  copied=true
+                done
+                if [ "$copied" = false ]; then
+                  echo "No installable Rules jar found in $project/build/libs." >&2
+                  exit 1
+                fi
+              fi
+            done
+            if [ "$found_project" = false ]; then
+              echo "No Gradle project found inside $archive." >&2
+              exit 1
+            fi
+          done
+          echo "MOD_VERSION=$release_version" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roll-rules-${{ env.MOD_VERSION }}
+          path: out/*.jar
+          if-no-files-found: error
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: rules-build-${{ github.run_number }}
+          name: Roll Rules ${{ env.MOD_VERSION }}
+          body: |
+            ## Roll Rules
+
+            A multiplayer Fabric mod for Minecraft Java 1.17.1. Every few minutes, the game selects a player to submit a rule for everyone. Choose a preset or write a custom rule; if time runs out, the game picks one. A HUD tracks the current round, and the settings screen lets you adjust the interval.
+
+            **Requirements:** Minecraft 1.17.1, Java 17, Fabric Loader 0.12.12+, and Fabric API 0.46.1+1.17.
+
+            **Credits:** kakdkksdkn
+          files: out/*.jar

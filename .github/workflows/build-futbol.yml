@@ -1,0 +1,93 @@
+name: Build Futbol jar
+on:
+  push:
+    paths:
+      - 'futbol*.zip'
+      - '.github/workflows/build-futbol.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 7.3.3
+      - name: Build Futbol from source ZIP
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          shopt -s nullglob
+          archives=( futbol*.zip )
+          if [ ${#archives[@]} -eq 0 ]; then
+            echo 'No Futbol source ZIP found in repository root.' >&2
+            exit 1
+          fi
+          release_version=''
+          for archive in "${archives[@]}"; do
+            destination="source-${archive%.zip}"
+            mkdir -p "$destination"
+            unzip -q "$archive" -d "$destination"
+            found_project=false
+            for project in "$destination"/*/; do
+              if [ -f "$project/build.gradle" ]; then
+                found_project=true
+                if [ ! -f "$project/gradle.properties" ]; then
+                  echo "Missing gradle.properties in $project." >&2
+                  exit 1
+                fi
+                project_version=$(sed -n 's/^mod_version=//p' "$project/gradle.properties" | head -n 1)
+                if [ -z "$project_version" ]; then
+                  echo "Missing mod_version in $project/gradle.properties." >&2
+                  exit 1
+                fi
+                if [ -n "$release_version" ] && [ "$release_version" != "$project_version" ]; then
+                  echo 'Futbol source projects have different mod versions.' >&2
+                  exit 1
+                fi
+                release_version="$project_version"
+                (cd "$project" && gradle build --no-daemon)
+                copied=false
+                for jar in "$project"build/libs/*.jar; do
+                  case "$jar" in
+                    *-dev.jar|*-sources.jar) continue ;;
+                  esac
+                  cp "$jar" out/
+                  copied=true
+                done
+                if [ "$copied" = false ]; then
+                  echo "No installable Futbol jar found in $project/build/libs." >&2
+                  exit 1
+                fi
+              fi
+            done
+            if [ "$found_project" = false ]; then
+              echo "No Gradle project found inside $archive." >&2
+              exit 1
+            fi
+          done
+          echo "MOD_VERSION=$release_version" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: futbol-${{ env.MOD_VERSION }}
+          path: out/*.jar
+          if-no-files-found: error
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: futbol-build-${{ github.run_number }}
+          name: Futbol ${{ env.MOD_VERSION }}
+          body: |
+            ## Futbol
+
+            A soccer mod for Minecraft Java 1.17.1. Kick, pass, dribble, and curve a physics-based ball with friends on an automatically generated void pitch.
+
+            **Requirements:** Minecraft 1.17.1, Java 17, Fabric Loader, and Fabric API 0.46.1+1.17.
+
+            **Credits:** kakdkksdkn
+          files: out/*.jar

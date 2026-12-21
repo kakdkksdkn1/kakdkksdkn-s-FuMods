@@ -85,7 +85,7 @@ jobs:
           body: |
             ## Roll Rules
 
-            A multiplayer Fabric mod for Minecraft Java 1.17.1. Every few minutes, the game selects a player to submit a rule for everyone. Choose a preset or write a custom rule; if time runs out, the game picks one. A HUD tracks the current round, and the settings screen lets you adjust the interval.
+            A multiplayer Fabric mod for Minecraft Java 1.17.1. Every few minutes, the game selects a player to submit a rule for everyone. Choose a preset or write a custom rule; if time runs out, the game picks one. The updated rule set includes size changes, disasters, and horror events, with a HUD and rule selection screen.
 
             **Requirements:** Minecraft 1.17.1, Java 17, Fabric Loader 0.12.12+, and Fabric API 0.46.1+1.17.
 

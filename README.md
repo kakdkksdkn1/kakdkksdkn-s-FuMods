@@ -2,9 +2,9 @@
 
 # kakdkksdkn's FuMods
 
-Four original Fabric mods for Minecraft Java Edition.
+Five original Fabric mods for Minecraft Java Edition.
 
-Collect rare auras, head out on a hunt, change the rules, or take apart a city block by block.
+Collect rare auras, head out on a hunt, change the rules, play a match, or take apart a city block by block.
 
 [![Minecraft 1.17.1](https://img.shields.io/badge/Minecraft-1.17.1-52a535?style=flat-square&logo=minecraft&logoColor=white)](https://www.minecraft.net/en-us/store/minecraft-java-edition)
 [![Fabric](https://img.shields.io/badge/Mod%20loader-Fabric-c6a25f?style=flat-square)](https://fabricmc.net)
@@ -24,9 +24,10 @@ Collect rare auras, head out on a hunt, change the rules, or take apart a city b
 | **[Aura RNG](#aura-rng)** | Collect auras, develop your upgrades, explore new areas, and take on bosses. |
 | **[Snipe Hunt](#snipe-hunt)** | Explore a custom hunting map, improve your rifles, and build up egg plots for steady rewards. |
 | **[Roll Rules](#roll-rules)** | Let the game pick a player to set a temporary rule that changes the experience for everyone. |
+| **[Futbol](#futbol)** | Kick, pass, and dribble a physics-based ball on a pitch that builds itself in a new world. |
 | **[Wreck City](#wreck-city)** | Race through demolition rounds, upgrade your tools, and compete for the highest score. |
 
-All four mods are made for **Minecraft Java 1.17.1** with **Fabric**.
+All five mods are made for **Minecraft Java 1.17.1** with **Fabric**.
 
 ## Aura RNG
 
@@ -47,9 +48,21 @@ For in-game commands, start with `/aura help`.
 
 Roll Rules adds a shared, changing set of rules to multiplayer. Every few minutes, the game selects a player to submit a rule for everyone. Choose from the built-in rules or write a custom one; if time runs out, the game picks a preset. Each rule stays active for a limited time before the next round.
 
-Rules can change movement, combat, survival, or the world itself. A HUD keeps the current challenge visible, and the settings screen lets you adjust the roll interval.
+The updated rule set includes changes to player size, disasters, horror events, movement, combat, survival, and the world itself. A HUD keeps the current challenge visible, while the settings screen lets you adjust the roll interval.
 
-Use `/rule list` to browse the presets. When selected, type `/rule <text>` to submit a rule.
+Use `/rule list` to browse the presets. When selected, type `/rule <text>` to submit a rule. The game also includes a rule selection screen.
+
+## Futbol
+
+Futbol turns a fresh Minecraft world into a simple soccer pitch. Kick off with friends, move the ball around with passes and dribbles, and score for the red or blue team.
+
+- A physics-based ball responds to kicks, passes, and player movement.
+- Charge a kick or sprint into the shot for more power; sneak while kicking to curve the ball.
+- A new world generates an empty void with an automatically built pitch and a ball at midfield.
+- Keep track of the score and goal celebrations through the in-game HUD and effects.
+- Press `G` to open the menu, or use `/futbol` to find the clickable commands.
+
+The commands include `/futbol ball`, `/futbol kickoff`, `/futbol score`, `/futbol reset`, and `/futbol clear`.
 
 ## Snipe Hunt
 
